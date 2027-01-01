@@ -29,3 +29,5 @@ Bars: Mint below 70 %, Ember 70-90 %, Alert above 90 %. A dashed outline marks a
 ## Hold to confirm
 Destructive actions (power off, close game) use a hold: 1 s with a progress bar, then a confirmation tile ("Shut down? /
 press · 3") that counts down for 3 s. The hold is measured between `keyDown` and `keyUp`; a short press does nothing.
+
+Harmless actions (Mixer's Reset) hold for 1 s with an Ember progress bar (`holdTone: 'warn'`) and run without a confirmation tile.

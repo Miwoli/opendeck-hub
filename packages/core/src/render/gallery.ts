@@ -156,4 +156,12 @@ export const gallery: GallerySection[] = [
       },
     ],
   },
+  {
+    title: 'Mixer (Switch Profile keys)',
+    columns: 5,
+    items: [
+      { id: 'games-mixer', label: 'Mixer ›', spec: { template: 'icon', tone: 'nav', glyph: 'sliders', name: 'Mixer', status: 'Page ›' } },
+      { id: 'mixer-back', label: 'Back', spec: { template: 'icon', tone: 'nav', glyph: 'back', name: 'Back', status: 'Games page' } },
+    ],
+  },
 ];

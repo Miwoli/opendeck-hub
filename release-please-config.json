@@ -76,6 +76,16 @@
         }
       ]
     },
+    "plugins/mixer": {
+      "component": "mixer",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "com.miwoli.mixer.sdPlugin/manifest.json",
+          "jsonpath": "$.Version"
+        }
+      ]
+    },
     "plugins/system": {
       "component": "system",
       "extra-files": [

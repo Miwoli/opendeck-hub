@@ -50,6 +50,11 @@ const glyphDefs = {
   bolt: { body: '<path d="M2 -8l-8 10h6l-2 8 8-10h-6z"/>' },
   /** equaliser from the Media cover badge (M32 26v-4M36 26v-9M40 26v-6 around 36,22) */
   equalizer: { body: '<path d="M-4 4v-4M0 4v-9M4 4v-6"/>' },
+  plus: { body: '<path d="M-6 0H6M0 -6V6"/>' },
+  minus: { body: '<path d="M-6 0H6"/>' },
+  next: { body: '<path d="M-3 -6l6 6-6 6"/>' },
+  reset: { body: '<path d="M-6 -3a7 7 0 1 1 -.5 5M-7 -7v4.5h4.5"/>' },
+  sliders: { body: '<path d="M-6 -7V7M0 -7V7M6 -7V7M-8.5 2h5M-2.5 -3h5M3.5 3h5"/>' },
   screenshot: { body: '<path d="M-8 -3v-5h5M3 -8h5v5M8 3v5h-5M-3 8h-5v-5"/><circle r="2"/>' },
 } satisfies Record<string, Glyph>;
 

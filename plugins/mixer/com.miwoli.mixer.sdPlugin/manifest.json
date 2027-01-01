@@ -1,0 +1,31 @@
+{
+  "Name": "Mixer",
+  "Author": "Miwoli",
+  "Version": "0.1.0.0",
+  "Icon": "images/pluginIcon",
+  "Category": "Mixer",
+  "CategoryIcon": "images/pluginCategory",
+  "OS": [
+    {
+      "Platform": "linux"
+    }
+  ],
+  "CodePathLin": "bin/plugin.cjs",
+  "Actions": [
+    {
+      "UUID": "com.miwoli.mixer.key",
+      "Name": "Mixer key",
+      "Tooltip": "Per-app volume. Put it on every key of a profile except the middle one in the last column; the position decides what each key does",
+      "Icon": "images/actionKey",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keyKey",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ]
+}
