@@ -41,6 +41,8 @@ export interface IconTileSpec {
   dashed?: boolean;
   /** 0..1 hold-to-confirm progress overlay. */
   holdProgress?: number;
+  /** Hold overlay colour: 'alert' (default) for destructive actions, 'warn' (Ember) for harmless ones. */
+  holdTone?: 'alert' | 'warn';
   /** Dimmed artwork behind the badge and text (a data: URI, or the cover gradient when absent). */
   backdrop?: { image?: string };
 }
@@ -225,14 +227,15 @@ function iconPalette(spec: IconTileSpec, surface: string): IconPalette {
   }
 }
 
-function holdOverlay(progress: number): { defs: string; body: string } {
+function holdOverlay(progress: number, tone: 'alert' | 'warn' = 'alert'): { defs: string; body: string } {
   const p = Math.min(1, Math.max(0, progress));
   const w = S * p;
+  const fill = tone === 'warn' ? color.ember : color.alert;
   return {
     defs: `<clipPath id="cp"><rect width="${S}" height="${S}" rx="${R}"/></clipPath>`,
     body:
-      `<g clip-path="url(#cp)"><rect width="${n(w)}" height="${S}" fill="${color.alert}" fill-opacity=".3"/>` +
-      `<rect x="${n(Math.max(0, w - 2))}" width="2" height="${S}" fill="${color.alert}"/></g>`,
+      `<g clip-path="url(#cp)"><rect width="${n(w)}" height="${S}" fill="${fill}" fill-opacity=".3"/>` +
+      `<rect x="${n(Math.max(0, w - 2))}" width="2" height="${S}" fill="${fill}"/></g>`,
   };
 }
 
@@ -282,7 +285,7 @@ function renderIcon(spec: IconTileSpec, { L, surface }: Ctx): string {
   }
 
   if (spec.holdProgress !== undefined) {
-    const o = holdOverlay(spec.holdProgress);
+    const o = holdOverlay(spec.holdProgress, spec.holdTone);
     defs += o.defs;
     body += o.body;
   }

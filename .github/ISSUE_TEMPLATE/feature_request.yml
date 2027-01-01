@@ -17,6 +17,7 @@ body:
         - ha-map
         - homeassistant
         - media
+        - mixer
         - system
         - new plugin
         - repo / tooling

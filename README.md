@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Stream Deck plugins for Linux, built for <a href="https://github.com/nekename/OpenDeck">OpenDeck</a>.</strong><br>
-  Eight plugins, one consistent tile style, made for the first-generation Stream Deck (15 keys, 5x3).
+  Nine plugins, one consistent tile style, made for the first-generation Stream Deck (15 keys, 5x3).
 </p>
 
 <p align="center">
@@ -30,6 +30,7 @@
 | **[HA Map](plugins/ha-map)**<br>An OpenStreetMap of the people in Home Assistant across the deck, plus per-person keys<br><img alt="release" src="https://img.shields.io/github/v/release/Miwoli/opendeck-hub?filter=ha-map-v*&label=release&color=FFB547"> | <img src="docs/images/ha-map.png" width="392" alt="HA Map person tiles"> |
 | **[Home Assistant](plugins/homeassistant)**<br>A temperature sensor on a key; pressing toggles an entity<br><img alt="release" src="https://img.shields.io/github/v/release/Miwoli/opendeck-hub?filter=homeassistant-v*&label=release&color=FFB547"> | <img src="docs/images/homeassistant.png" width="392" alt="Home Assistant tiles"> |
 | **[Media](plugins/media)**<br>Now playing over MPRIS with cover art: pause, next, switch player<br><img alt="release" src="https://img.shields.io/github/v/release/Miwoli/opendeck-hub?filter=media-v*&label=release&color=FFB547"> | <img src="docs/images/media.png" width="392" alt="Media tiles"> |
+| **[Mixer](plugins/mixer)**<br>Per-app volume across the whole deck (PipeWire / PulseAudio)<br><img alt="release" src="https://img.shields.io/github/v/release/Miwoli/opendeck-hub?filter=mixer-v*&label=release&color=FFB547"> | <img src="docs/images/mixer.png" width="392" alt="Mixer tiles"> |
 | **[System](plugins/system)**<br>Clock, screenshot (Spectacle) and power off with hold-to-confirm<br><img alt="release" src="https://img.shields.io/github/v/release/Miwoli/opendeck-hub?filter=system-v*&label=release&color=FFB547"> | <img src="docs/images/system.png" width="392" alt="System tiles"> |
 
 Every image above is generated from the plugins' own tile code (`npm run readme-images`) with sample data.

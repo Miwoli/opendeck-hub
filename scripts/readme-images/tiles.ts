@@ -19,6 +19,7 @@ import { TileCache } from '../../plugins/ha-map/src/tiles.ts';
 import { temperatureTile } from '../../plugins/homeassistant/src/tiles.ts';
 import type { PlayerState } from '../../plugins/media/src/mpris.ts';
 import { mediaTile } from '../../plugins/media/src/tiles.ts';
+import { appTile, resetTile, stepTile } from '../../plugins/mixer/src/tiles.ts';
 import { clockTile } from '../../plugins/system/src/actions/clock.ts';
 import { screenshotTile } from '../../plugins/system/src/actions/screenshot.ts';
 
@@ -144,6 +145,13 @@ export const strips: Record<string, TileSpec[]> = {
     mediaTile(player('spotify', 'Playing'), null),
     mediaTile(player('spotify', 'Paused'), null),
     mediaTile(player('firefox', 'Playing', 'Video'), null, { players: [player('spotify', 'Paused'), player('firefox', 'Playing')], showSource: true }),
+  ],
+  mixer: [
+    appTile({ label: 'Music', volume: 65, muted: false, playing: true }),
+    appTile({ label: 'Browser', volume: 40, muted: true, playing: true }),
+    appTile({ label: 'Video', volume: 90, muted: false, playing: false }),
+    stepTile('up', 'Music'),
+    resetTile('idle'),
   ],
   system: [
     clockTile(now),

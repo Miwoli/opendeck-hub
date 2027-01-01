@@ -21,6 +21,7 @@ body:
         - ha-map
         - homeassistant
         - media
+        - mixer
         - system
         - other / not sure
     validations:
