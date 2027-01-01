@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Stand-in for pactl: sink inputs live in $FAKE_PACTL (JSON: { "<index>": {...} }), calls are appended to $FAKE_PACTL_LOG.
-import { appendFileSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, renameSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 
 const file = process.env.FAKE_PACTL;
 const args = process.argv.slice(2);
@@ -26,6 +26,17 @@ if (args[0] === 'subscribe') {
     properties: { 'application.name': s.name, 'media.name': 'Secret title' },
   }))));
 } else {
+  // the plugin changes several streams at once; like the real server, no change may get lost
+  const lock = `${file}.lock`;
+  for (let locked = false; !locked; ) {
+    try {
+      mkdirSync(lock);
+      locked = true;
+    } catch {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+    }
+  }
+  process.on('exit', () => rmdirSync(lock));
   const state = read();
   const s = state[args[1]];
   if (!s) {
